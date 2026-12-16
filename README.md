@@ -1,7 +1,5 @@
 # ESP32 Non-Blocking Timers
 
-**UpStartInterns - Task 02: Timers and Non-Blocking Code**
-
 ## Project overview
 
 This project demonstrates non-blocking timing on an ESP32 using `millis()`. It reads a photoresistor sensor and controls an LED at one rate, while reporting status to the Serial Monitor at another rate.
@@ -76,14 +74,7 @@ LDR value: 2800 | LED: OFF
 
 A `delay()` call pauses normal execution of the loop. During that pause, the program cannot promptly check other tasks. `millis()` allows the loop to keep running and execute each task when its own interval has elapsed. This makes the program more responsive and easier to extend with additional timed tasks.
 
-## Project files
 
-- `sketch.ino` — ESP32 source code.
-- `diagram.json` — Wokwi circuit layout.
-- `README.md` — project documentation.
-- `NON_BLOCKING_EXPLANATION.md` — short explanation for the task submission.
-
-## Verification checklist
 
 - [ ] No `delay()` in `loop()`.
 - [ ] Sensor task runs every 500 ms.
