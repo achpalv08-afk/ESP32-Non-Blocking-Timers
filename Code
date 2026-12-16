@@ -1,0 +1,69 @@
+
+// ESP32 Non-Blocking Timer Project
+// UpStartInterns - Task 02
+
+#define LDR_PIN 34
+#define LED_PIN 25
+
+// Timer intervals
+const unsigned long SENSOR_INTERVAL = 500;
+const unsigned long SERIAL_INTERVAL = 2000;
+
+// Previous execution times
+unsigned long previousSensorTime = 0;
+unsigned long previousSerialTime = 0;
+
+// Sensor data
+int sensorValue = 0;
+bool ledState = false;
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(LDR_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+
+  Serial.println("ESP32 Non-Blocking Timer Started");
+}
+
+void loop() {
+
+  // Current time
+  unsigned long currentTime = millis();
+
+  // TASK 1: Read sensor every 500 ms
+  if (currentTime - previousSensorTime >= SENSOR_INTERVAL) {
+
+    previousSensorTime = currentTime;
+
+    sensorValue = analogRead(LDR_PIN);
+
+    // Control LED based on light intensity
+    if (sensorValue < 2000) {
+      ledState = true;
+    } else {
+      ledState = false;
+    }
+
+    digitalWrite(LED_PIN, ledState ? HIGH : LOW);
+  }
+
+  // TASK 2: Print status every 2000 ms
+  if (currentTime - previousSerialTime >= SERIAL_INTERVAL) {
+
+    previousSerialTime = currentTime;
+
+    Serial.print("LDR Value: ");
+    Serial.print(sensorValue);
+
+    Serial.print(" | LED Status: ");
+
+    if (ledState) {
+      Serial.println("ON");
+    } else {
+      Serial.println("OFF");
+    }
+  }
+
+  // No delay() here!
+}
